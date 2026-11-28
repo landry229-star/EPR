@@ -14,7 +14,7 @@ export function VicePresidencyNavigation({
   activePath: string;
 }) {
   return (
-    <nav aria-label="Navigation de l’espace Vice-présidence" className="mt-6 flex gap-2 overflow-x-auto pb-2">
+    <nav aria-label="Navigation de l’espace Vice-présidence" className="hidden">
       {sections.map((section) => (
         <Link
           key={section.href}

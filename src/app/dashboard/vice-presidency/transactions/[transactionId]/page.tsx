@@ -92,13 +92,6 @@ export default async function VicePresidencyTransactionPage({
 
   return (
     <main className="min-h-screen bg-slate-100 text-slate-950">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-          <Link href={`/dashboard/vice-presidency?editionId=${encodeURIComponent(space.scopeId)}`} className="text-sm font-bold text-green-800 hover:underline">
-            ← Retour au tableau d’inspection
-          </Link>
-        </div>
-      </header>
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <VicePresidencyHeading
           eyebrow="VP-02 · Détail recette ou dépense"

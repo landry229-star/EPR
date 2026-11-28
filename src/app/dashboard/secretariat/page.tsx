@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { getSecretariatSpace } from "@/lib/secretariat";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { SecretariatAccessState, SecretariatHeading, SecretariatPage } from "./navigation";
@@ -68,11 +67,58 @@ export default async function SecretariatDashboard({
       </section>
 
       <section className="mt-8 grid gap-5 lg:grid-cols-2">
-        <QuickLink href={`/dashboard/secretariat/meetings?organizationId=${space.scopeId}`} title="Réunions" description="Préparer, modifier, convoquer et historiser les réunions." />
-        <QuickLink href={`/dashboard/secretariat/minutes?organizationId=${space.scopeId}`} title="Procès-verbaux" description="Rédiger des versions, soumettre à validation et conserver l’historique." />
-        <QuickLink href={`/dashboard/secretariat/decisions?organizationId=${space.scopeId}`} title="Registre des décisions" description="Affecter, suivre les échéances et documenter l’exécution." />
-        <QuickLink href={`/dashboard/secretariat/requests?organizationId=${space.scopeId}`} title="Demandes administratives" description="Recevoir et traiter les demandes liées à l’organisation." />
-        <QuickLink href={`/dashboard/secretariat/archives?organizationId=${space.scopeId}`} title="Documents et archives" description="Consulter les documents non financiers/non confidentiels autorisés." />
+        <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div className="border-b border-slate-100 px-5 py-4">
+            <p className="text-xs font-bold uppercase tracking-[.14em] text-green-800">Activité récente</p>
+            <h2 className="mt-1 font-bold">Réunions</h2>
+          </div>
+          {hasError ? (
+            <p className="p-5 text-sm text-slate-600">Les réunions n’ont pas pu être chargées.</p>
+          ) : meetings.length ? (
+            <ul className="divide-y divide-slate-100">
+              {meetings.slice(0, 5).map((meeting) => (
+                <li key={meeting.id} className="flex items-center justify-between gap-4 px-5 py-4">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-slate-900">{meeting.title}</p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      {meeting.held_at ? new Date(meeting.held_at).toLocaleString("fr-FR") : "Date à définir"}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                    {meeting.status.replaceAll("_", " ")}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="p-5 text-sm text-slate-600">Aucune réunion enregistrée.</p>
+          )}
+        </article>
+        <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div className="border-b border-slate-100 px-5 py-4">
+            <p className="text-xs font-bold uppercase tracking-[.14em] text-green-800">Demandes</p>
+            <h2 className="mt-1 font-bold">Dernières demandes reçues</h2>
+          </div>
+          {hasError ? (
+            <p className="p-5 text-sm text-slate-600">Les demandes n’ont pas pu être chargées.</p>
+          ) : requests.length ? (
+            <ul className="divide-y divide-slate-100">
+              {requests.slice(0, 5).map((request) => (
+                <li key={request.id} className="flex items-center justify-between gap-4 px-5 py-4">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-slate-900">{request.subject}</p>
+                    <p className="mt-1 text-xs text-slate-500">{new Date(request.created_at).toLocaleDateString("fr-FR")}</p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                    {request.status.replaceAll("_", " ")}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="p-5 text-sm text-slate-600">Aucune demande reçue.</p>
+          )}
+        </article>
       </section>
       <p className="mt-6 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">Les procès-verbaux validés restent immuables. Les votes et pièces classées finance, RH ou discipline ne sont pas exposés dans cet espace.</p>
     </SecretariatPage>
@@ -81,8 +127,4 @@ export default async function SecretariatDashboard({
 
 function Metric({ label, value, detail }: { label: string; value: string | number; detail: string }) {
   return <article className="rounded-2xl border border-slate-200 bg-white p-5"><p className="text-sm font-semibold text-slate-600">{label}</p><p className="mt-3 text-2xl font-bold">{value}</p><p className="mt-1 text-xs text-slate-500">{detail}</p></article>;
-}
-
-function QuickLink({ href, title, description }: { href: string; title: string; description: string }) {
-  return <Link href={href} className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-green-700"><h2 className="font-bold">{title}</h2><p className="mt-2 text-sm leading-6 text-slate-600">{description}</p><span className="mt-4 inline-flex text-sm font-bold text-green-800">Ouvrir →</span></Link>;
 }

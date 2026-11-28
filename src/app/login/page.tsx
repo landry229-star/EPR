@@ -6,16 +6,25 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [mode, setMode] = useState<"magic-link" | "password">("magic-link");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
 
-  async function sendMagicLink(event: React.FormEvent<HTMLFormElement>) {
+  async function sendLoginLink(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("sending");
     setMessage("");
 
     try {
       const supabase = createSupabaseBrowserClient();
+      if (mode === "password") {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        window.location.assign("/dashboard");
+        return;
+      }
+
       const redirectTo = `${window.location.origin}/auth/callback`;
       const { error } = await supabase.auth.signInWithOtp({
         email,
@@ -69,9 +78,14 @@ export default function LoginPage() {
               <h1 className="mt-2 text-2xl font-bold text-slate-950">Connexion sécurisée</h1>
             </div>
             <h2 className="hidden text-3xl font-bold text-slate-950 lg:block">Connexion</h2>
-            <p className="mt-3 text-sm leading-6 text-slate-600">Entrez votre adresse électronique. Un lien temporaire vous sera envoyé.</p>
+            <p className="mt-3 text-sm leading-6 text-slate-600">Connectez-vous par lien temporaire ou avec les identifiants d’un compte de démonstration.</p>
 
-            <form onSubmit={sendMagicLink} className="mt-8 space-y-5">
+            <div className="mt-6 grid grid-cols-2 rounded-xl bg-slate-100 p-1" aria-label="Mode de connexion">
+              <button type="button" onClick={() => { setMode("magic-link"); setStatus("idle"); setMessage(""); }} className={`h-10 rounded-lg text-sm font-bold ${mode === "magic-link" ? "bg-white text-green-800 shadow-sm" : "text-slate-600"}`}>Lien e-mail</button>
+              <button type="button" onClick={() => { setMode("password"); setStatus("idle"); setMessage(""); }} className={`h-10 rounded-lg text-sm font-bold ${mode === "password" ? "bg-white text-green-800 shadow-sm" : "text-slate-600"}`}>Mot de passe</button>
+            </div>
+
+            <form onSubmit={sendLoginLink} className="mt-6 space-y-5">
               <label className="block">
                 <span className="mb-2 block text-sm font-semibold text-slate-800">Adresse électronique</span>
                 <input
@@ -84,12 +98,25 @@ export default function LoginPage() {
                   className="h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-slate-950 outline-none transition focus:border-green-700 focus:ring-4 focus:ring-green-700/10"
                 />
               </label>
+              {mode === "password" && (
+                <label className="block">
+                  <span className="mb-2 block text-sm font-semibold text-slate-800">Mot de passe</span>
+                  <input
+                    type="password"
+                    required
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    className="h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-slate-950 outline-none transition focus:border-green-700 focus:ring-4 focus:ring-green-700/10"
+                  />
+                </label>
+              )}
               <button
                 type="submit"
                 disabled={status === "sending"}
                 className="h-12 w-full rounded-xl bg-green-800 text-sm font-bold text-white shadow-sm transition hover:bg-green-900 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {status === "sending" ? "Envoi en cours…" : "Recevoir le lien de connexion"}
+                {status === "sending" ? "Connexion en cours…" : mode === "password" ? "Se connecter" : "Recevoir le lien de connexion"}
               </button>
             </form>
 

@@ -1,23 +1,15 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getAvailableSpaces, type AvailableSpace } from "@/lib/spaces";
+import { getAvailableSpaces } from "@/lib/spaces";
+import { getWorkspaceDashboardHref } from "@/lib/workspace-navigation";
 
 export const dynamic = "force-dynamic";
-
-function spaceHref(space: AvailableSpace): string {
-  const query = new URLSearchParams({
-    role: space.roleCode,
-    scope: space.scopeType,
-    id: space.scopeId,
-  });
-  return `/dashboard/space?${query.toString()}`;
-}
 
 export default async function DashboardPage() {
   const { userEmail, displayName, spaces, error } = await getAvailableSpaces();
 
   if (!error && spaces.length === 1) {
-    redirect(spaceHref(spaces[0]));
+    redirect(getWorkspaceDashboardHref(spaces[0]));
   }
 
   return (
@@ -77,7 +69,7 @@ export default async function DashboardPage() {
               {spaces.map((space) => (
                 <Link
                   key={`${space.roleCode}:${space.scopeType}:${space.scopeId}`}
-                  href={spaceHref(space)}
+                  href={getWorkspaceDashboardHref(space)}
                   className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-green-700 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
                 >
                   <p className="text-xs font-bold uppercase tracking-[.14em] text-green-800">{space.roleLabel}</p>

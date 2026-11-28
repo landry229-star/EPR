@@ -17,7 +17,7 @@ export function TreasuryNavigation({
   activePath: string;
 }) {
   return (
-    <nav aria-label="Navigation de la Trésorerie générale" className="mt-6 flex gap-2 overflow-x-auto pb-2">
+    <nav aria-label="Navigation de la Trésorerie générale" className="hidden">
       {sections.map((section) => (
         <Link
           key={section.href}
@@ -45,12 +45,6 @@ export function TreasuryPage({
 }) {
   return (
     <main className="min-h-screen bg-slate-100 text-slate-950">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-          <Link href={`/dashboard/space?role=TG&scope=edition&id=${encodeURIComponent(editionId)}`} className="text-sm font-bold text-green-800 hover:underline">← Espace Trésorerie générale</Link>
-          <form action="/auth/signout" method="post"><button type="submit" className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">Déconnexion</button></form>
-        </div>
-      </header>
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <TreasuryNavigation editionId={editionId} activePath={activePath} />
         {children}

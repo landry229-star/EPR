@@ -55,7 +55,6 @@ export default async function ExpenseApprovalsPage({
 
   return (
     <main className="min-h-screen bg-slate-100 text-slate-950">
-      <header className="border-b border-slate-200 bg-white px-4 py-4"><Link href={`/dashboard/space?role=${role}&scope=edition&id=${editionId}`} className="text-sm font-bold text-green-800">← Espace {roleSpace.roleLabel}</Link></header>
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <TreasuryHeading eyebrow="Approbations financières" title="Accords écrits sur les dépenses" description="Le Président et le Secrétaire général enregistrent chacun leur accord séparément. Les deux montants approuvés doivent être identiques avant que la Trésorerie puisse exécuter." />
         {params.error && <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{params.error === "forbidden" ? "Cette action n’est pas autorisée." : params.error === "conflict" ? "Un accord existe déjà ou la clé a été utilisée." : "L’accord n’a pas été enregistré. Vérifiez le montant et la référence."}</p>}

@@ -17,7 +17,7 @@ export function PresidencyNavigation({
   activePath: string;
 }) {
   return (
-    <nav aria-label="Navigation de l’espace Présidence" className="mt-6 flex gap-2 overflow-x-auto pb-2">
+    <nav aria-label="Navigation de l’espace Présidence" className="hidden">
       {sections.map((section) => (
         <Link
           key={section.href}

@@ -196,19 +196,6 @@ export default async function PresidencyPage({
 
   return (
     <main className="min-h-screen bg-slate-100 text-slate-950">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-          <Link href={`/dashboard/space?role=PRES&scope=organization&id=${encodeURIComponent(selectedSpace.scopeId)}`} className="text-sm font-bold text-green-800 hover:underline">
-            ← Espace Présidence
-          </Link>
-          <form action="/auth/signout" method="post">
-            <button type="submit" className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
-              Déconnexion
-            </button>
-          </form>
-        </div>
-      </header>
-
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <PresidencyNavigation organizationId={selectedSpace.scopeId} activePath="/dashboard/presidency" />
         <section className="overflow-hidden rounded-3xl bg-[#073b2a] px-6 py-8 text-white sm:px-8">
